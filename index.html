@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>🏋️ 아버지 헬스 운동 루틴</title>
+    <title>헬스 운동 루틴</title>
     <style>
         * {
             margin: 0;
@@ -12,340 +12,540 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-            background: #1a1a2e;
-            color: #eee;
-            line-height: 1.6;
-            padding: 16px;
-            padding-bottom: 40px;
+            font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", system-ui, sans-serif;
+            background: #ffffff;
+            color: #1d1d1f;
+            line-height: 1.47;
+            letter-spacing: -0.374px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
-        .container {
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        h1 {
+        /* ─── Hero Section (Dark Tile) ─── */
+        .hero {
+            background: #272729;
+            color: #ffffff;
             text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 8px;
-            color: #fff;
+            padding: 80px 24px;
         }
 
-        .subtitle {
-            text-align: center;
-            font-size: 0.85rem;
-            color: #aaa;
-            margin-bottom: 24px;
-        }
-
-        .info-card {
-            background: #16213e;
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 16px;
-            border-left: 4px solid #4fc3f7;
-        }
-
-        .info-card h2 {
-            font-size: 1rem;
-            color: #4fc3f7;
-            margin-bottom: 10px;
-        }
-
-        .info-card ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .info-card ul li {
-            padding: 6px 0;
-            font-size: 0.9rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        .info-card ul li:last-child {
-            border-bottom: none;
-        }
-
-        .info-card ul li::before {
-            content: "•";
-            color: #4fc3f7;
-            margin-right: 8px;
-        }
-
-        .step {
-            background: #16213e;
-            border-radius: 12px;
-            padding: 16px;
+        .hero h1 {
+            font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+            font-size: 56px;
+            font-weight: 600;
+            line-height: 1.07;
+            letter-spacing: -0.28px;
             margin-bottom: 12px;
         }
 
-        .step-header {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
+        .hero .tagline {
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.19;
+            letter-spacing: 0.196px;
+            color: #cccccc;
         }
 
-        .step-number {
-            background: #4fc3f7;
-            color: #1a1a2e;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 0.85rem;
-            flex-shrink: 0;
+        /* ─── Info Section (Parchment Tile) ─── */
+        .info-section {
+            background: #f5f5f7;
+            padding: 80px 24px;
+            text-align: center;
         }
 
-        .step-title {
-            font-size: 1rem;
+        .info-section h2 {
+            font-size: 40px;
             font-weight: 600;
-            color: #fff;
+            line-height: 1.1;
+            letter-spacing: 0;
+            margin-bottom: 32px;
+            color: #1d1d1f;
         }
 
-        .step-time {
-            font-size: 0.75rem;
-            color: #aaa;
-            margin-left: auto;
-            white-space: nowrap;
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 980px;
+            margin: 0 auto;
         }
 
-        .exercise {
-            background: rgba(255,255,255,0.03);
-            border-radius: 8px;
-            padding: 12px;
+        .info-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 18px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .info-card .label {
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.43;
+            letter-spacing: -0.224px;
+            color: #7a7a7a;
             margin-bottom: 8px;
         }
 
-        .exercise:last-child {
-            margin-bottom: 0;
-        }
-
-        .exercise-name {
+        .info-card .value {
+            font-size: 28px;
             font-weight: 600;
-            color: #81d4fa;
-            font-size: 0.9rem;
-            margin-bottom: 4px;
+            line-height: 1.14;
+            letter-spacing: 0.196px;
+            color: #1d1d1f;
         }
 
-        .exercise-detail {
-            font-size: 0.82rem;
-            color: #ccc;
+        .info-card .note {
+            font-size: 14px;
+            font-weight: 400;
+            color: #7a7a7a;
+            margin-top: 8px;
         }
 
-        .exercise-sets {
+        /* ─── Steps Section ─── */
+        .step-section {
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .step-section.light {
+            background: #ffffff;
+        }
+
+        .step-section.dark {
+            background: #272729;
+            color: #ffffff;
+        }
+
+        .step-section.dark-2 {
+            background: #2a2a2c;
+            color: #ffffff;
+        }
+
+        .step-section.dark-3 {
+            background: #252527;
+            color: #ffffff;
+        }
+
+        .step-section.parchment {
+            background: #f5f5f7;
+        }
+
+        .step-section h2 {
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: 0;
+            margin-bottom: 8px;
+        }
+
+        .step-section .step-subtitle {
+            font-size: 21px;
+            font-weight: 400;
+            line-height: 1.19;
+            letter-spacing: 0.196px;
+            margin-bottom: 48px;
+        }
+
+        .step-section.dark .step-subtitle,
+        .step-section.dark-2 .step-subtitle,
+        .step-section.dark-3 .step-subtitle {
+            color: #cccccc;
+        }
+
+        .step-section.light .step-subtitle,
+        .step-section.parchment .step-subtitle {
+            color: #7a7a7a;
+        }
+
+        /* ─── Exercise Cards ─── */
+        .exercises {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .exercise-card {
+            border-radius: 18px;
+            padding: 24px;
+            text-align: left;
+        }
+
+        .step-section.light .exercise-card,
+        .step-section.parchment .exercise-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+        }
+
+        .step-section.dark .exercise-card,
+        .step-section.dark-2 .exercise-card,
+        .step-section.dark-3 .exercise-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .exercise-card .exercise-name {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.24;
+            letter-spacing: -0.374px;
+            margin-bottom: 6px;
+        }
+
+        .exercise-card .exercise-detail {
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.47;
+            letter-spacing: -0.374px;
+        }
+
+        .step-section.dark .exercise-detail,
+        .step-section.dark-2 .exercise-detail,
+        .step-section.dark-3 .exercise-detail {
+            color: #cccccc;
+        }
+
+        .step-section.light .exercise-detail,
+        .step-section.parchment .exercise-detail {
+            color: #333333;
+        }
+
+        .exercise-card .sets-badge {
             display: inline-block;
-            background: rgba(79, 195, 247, 0.15);
-            color: #4fc3f7;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.78rem;
-            margin-top: 6px;
-            font-weight: 500;
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: -0.224px;
+            color: #0066cc;
+            background: rgba(0, 102, 204, 0.08);
+            padding: 6px 14px;
+            border-radius: 9999px;
         }
 
-        .warning {
-            background: rgba(255, 183, 77, 0.1);
-            border: 1px solid rgba(255, 183, 77, 0.3);
-            border-radius: 8px;
-            padding: 10px 12px;
-            margin-top: 10px;
-            font-size: 0.8rem;
-            color: #ffb74d;
+        .step-section.dark .sets-badge,
+        .step-section.dark-2 .sets-badge,
+        .step-section.dark-3 .sets-badge {
+            color: #2997ff;
+            background: rgba(41, 151, 255, 0.12);
         }
 
-        .warning::before {
-            content: "⚠️ ";
+        /* ─── Warning ─── */
+        .warning-note {
+            max-width: 680px;
+            margin: 24px auto 0;
+            font-size: 14px;
+            font-weight: 400;
+            line-height: 1.43;
+            letter-spacing: -0.224px;
+            text-align: left;
+            padding: 0 24px;
         }
 
-        .tips-card {
-            background: #16213e;
-            border-radius: 12px;
-            padding: 16px;
-            margin-top: 20px;
-            border-left: 4px solid #66bb6a;
+        .step-section.light .warning-note,
+        .step-section.parchment .warning-note {
+            color: #7a7a7a;
         }
 
-        .tips-card h2 {
-            font-size: 1rem;
-            color: #66bb6a;
-            margin-bottom: 10px;
+        .step-section.dark .warning-note,
+        .step-section.dark-2 .warning-note,
+        .step-section.dark-3 .warning-note {
+            color: #cccccc;
         }
 
-        .tips-card ul {
+        /* ─── Tips Section (Parchment) ─── */
+        .tips-section {
+            background: #f5f5f7;
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .tips-section h2 {
+            font-size: 40px;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: 0;
+            margin-bottom: 48px;
+            color: #1d1d1f;
+        }
+
+        .tips-list {
+            max-width: 680px;
+            margin: 0 auto;
+            text-align: left;
             list-style: none;
-            padding: 0;
         }
 
-        .tips-card ul li {
-            padding: 8px 0;
-            font-size: 0.85rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+        .tips-list li {
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.47;
+            letter-spacing: -0.374px;
+            padding: 16px 0;
+            border-bottom: 1px solid #e0e0e0;
+            color: #1d1d1f;
         }
 
-        .tips-card ul li:last-child {
+        .tips-list li:last-child {
             border-bottom: none;
         }
 
-        .tips-card ul li::before {
-            content: "✓";
-            color: #66bb6a;
-            margin-right: 8px;
-            font-weight: bold;
+        .tips-list li strong {
+            font-weight: 600;
+            color: #1d1d1f;
         }
 
+        .tips-list .highlight {
+            color: #0066cc;
+            font-weight: 600;
+        }
+
+        /* ─── Footer ─── */
         .footer {
+            background: #f5f5f7;
+            padding: 48px 24px 64px;
             text-align: center;
-            margin-top: 24px;
-            font-size: 0.8rem;
-            color: #666;
+            border-top: 1px solid #e0e0e0;
         }
 
-        .highlight {
-            color: #ffb74d;
-            font-weight: 500;
+        .footer p {
+            font-size: 17px;
+            font-weight: 600;
+            line-height: 1.47;
+            color: #1d1d1f;
         }
 
-        /* Z Flip4 펼쳤을 때 (6.7인치, 904x2316px, 약 375x812 CSS px) */
-        @media (max-width: 400px) {
-            body {
-                padding: 12px;
+        .footer .sub {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.0;
+            letter-spacing: -0.12px;
+            color: #7a7a7a;
+            margin-top: 12px;
+        }
+
+        /* ─── Responsive: Phone ─── */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 48px 20px;
             }
-            h1 {
-                font-size: 1.3rem;
+
+            .hero h1 {
+                font-size: 34px;
+                line-height: 1.1;
+            }
+
+            .hero .tagline {
+                font-size: 17px;
+            }
+
+            .info-section {
+                padding: 48px 20px;
+            }
+
+            .info-section h2 {
+                font-size: 28px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .step-section {
+                padding: 48px 20px;
+            }
+
+            .step-section h2 {
+                font-size: 28px;
+            }
+
+            .step-section .step-subtitle {
+                font-size: 17px;
+                margin-bottom: 32px;
+            }
+
+            .exercises {
+                gap: 12px;
+            }
+
+            .exercise-card {
+                padding: 20px;
+            }
+
+            .warning-note {
+                padding: 0;
+            }
+
+            .tips-section {
+                padding: 48px 20px;
+            }
+
+            .tips-section h2 {
+                font-size: 28px;
             }
         }
 
-        /* Z Flip4 접었을 때 커버디스플레이 대응 (매우 작은 화면) */
-        @media (max-width: 260px) {
-            body {
-                padding: 8px;
-                font-size: 0.75rem;
+        /* ─── Responsive: Small Phone (Z Flip4 folded width etc) ─── */
+        @media (max-width: 419px) {
+            .hero h1 {
+                font-size: 28px;
             }
-            .step-header {
-                flex-wrap: wrap;
+
+            .hero .tagline {
+                font-size: 14px;
+            }
+
+            .info-section h2,
+            .step-section h2,
+            .tips-section h2 {
+                font-size: 24px;
+            }
+
+            .step-section .step-subtitle {
+                font-size: 14px;
+            }
+
+            .exercise-card .exercise-name {
+                font-size: 15px;
+            }
+
+            .exercise-card .exercise-detail {
+                font-size: 15px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🏋️ 헬스 운동 루틴</h1>
-        <p class="subtitle">아파트 헬스장 초보자용 · 관절 보호 버전</p>
 
-        <!-- 기본 정보 -->
-        <div class="info-card">
-            <h2>📌 기본 정보</h2>
-            <ul>
-                <li><strong>주 3~4회</strong> (하루 하고 하루 쉬기)</li>
-                <li>1회 <strong>40~50분</strong></li>
-                <li>무게: 10회 할 때 <span class="highlight">"좀 힘든데 할만하다"</span> 정도</li>
-                <li>첫 2주는 가벼운 무게로 자세 연습</li>
-            </ul>
-        </div>
+    <!-- Hero (Dark Tile) -->
+    <section class="hero">
+        <h1>헬스 운동 루틴</h1>
+        <p class="tagline">아파트 헬스장 초보자용 · 관절 보호 버전</p>
+    </section>
 
-        <!-- 1단계 -->
-        <div class="step">
-            <div class="step-header">
-                <div class="step-number">1</div>
-                <div class="step-title">준비운동</div>
-                <div class="step-time">5~10분</div>
+    <!-- 기본 정보 (Parchment Tile) -->
+    <section class="info-section">
+        <h2>기본 정보</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="label">빈도</div>
+                <div class="value">주 3~4회</div>
+                <div class="note">하루 하고 하루 쉬기</div>
             </div>
-            <div class="exercise">
+            <div class="info-card">
+                <div class="label">1회 운동 시간</div>
+                <div class="value">40~50분</div>
+                <div class="note">준비운동 포함</div>
+            </div>
+            <div class="info-card">
+                <div class="label">무게 기준</div>
+                <div class="value">적당히</div>
+                <div class="note">10회 할 때 "좀 힘든데 할만하다"</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 1: 준비운동 (Light Tile) -->
+    <section class="step-section light">
+        <h2>준비운동</h2>
+        <p class="step-subtitle">5~10분</p>
+        <div class="exercises">
+            <div class="exercise-card">
                 <div class="exercise-name">러닝머신 걷기</div>
-                <div class="exercise-detail">빠르게 걷는 속도 (시속 4~5km)로 걷기<br>→ 몸을 따뜻하게 데워서 부상 방지</div>
+                <div class="exercise-detail">빠르게 걷는 속도(시속 4~5km)로 걷기. 몸을 따뜻하게 데워서 부상을 방지합니다.</div>
+                <span class="sets-badge">5~10분</span>
             </div>
         </div>
+    </section>
 
-        <!-- 2단계 -->
-        <div class="step">
-            <div class="step-header">
-                <div class="step-number">2</div>
-                <div class="step-title">하체 운동</div>
-                <div class="step-time">10~15분</div>
-            </div>
-            <div class="exercise">
+    <!-- Step 2: 하체 (Dark Tile) -->
+    <section class="step-section dark">
+        <h2>하체 운동</h2>
+        <p class="step-subtitle">10~15분</p>
+        <div class="exercises">
+            <div class="exercise-card">
                 <div class="exercise-name">레그프레스</div>
-                <div class="exercise-detail">의자에 앉아서 발판을 다리로 밀어내는 기구<br>무릎을 완전히 펴지 말고 살짝 구부린 상태에서 멈추기</div>
-                <div class="exercise-sets">10회 × 3세트 (세트 사이 1분 휴식)</div>
+                <div class="exercise-detail">의자에 앉아서 발판을 다리로 밀어내는 기구. 무릎을 완전히 펴지 말고 살짝 구부린 상태에서 멈추세요.</div>
+                <span class="sets-badge">10회 × 3세트</span>
             </div>
-            <div class="exercise">
+            <div class="exercise-card">
                 <div class="exercise-name">레그컬 (뒷허벅지)</div>
-                <div class="exercise-detail">엎드려서 발목 뒤 패드를 엉덩이 쪽으로 당기는 기구</div>
-                <div class="exercise-sets">10회 × 3세트</div>
+                <div class="exercise-detail">엎드려서 발목 뒤 패드를 엉덩이 쪽으로 당기는 기구입니다.</div>
+                <span class="sets-badge">10회 × 3세트</span>
             </div>
-            <div class="warning">무릎 주의: 스쿼트나 런지는 당분간 피하고 기구로 대체</div>
         </div>
+        <p class="warning-note">⚠️ 무릎 주의 — 스쿼트나 런지는 당분간 피하고 기구로 대체하세요.</p>
+    </section>
 
-        <!-- 3단계 -->
-        <div class="step">
-            <div class="step-header">
-                <div class="step-number">3</div>
-                <div class="step-title">가슴 / 등 운동</div>
-                <div class="step-time">10~15분</div>
-            </div>
-            <div class="exercise">
+    <!-- Step 3: 가슴/등 (Parchment Tile) -->
+    <section class="step-section parchment">
+        <h2>가슴 / 등 운동</h2>
+        <p class="step-subtitle">10~15분</p>
+        <div class="exercises">
+            <div class="exercise-card">
                 <div class="exercise-name">체스트프레스 머신 (가슴)</div>
-                <div class="exercise-detail">의자에 앉아 손잡이를 앞으로 밀어내는 기구</div>
-                <div class="exercise-sets">10회 × 3세트</div>
+                <div class="exercise-detail">의자에 앉아 손잡이를 앞으로 밀어내는 기구입니다.</div>
+                <span class="sets-badge">10회 × 3세트</span>
             </div>
-            <div class="exercise">
+            <div class="exercise-card">
                 <div class="exercise-name">시티드 로우 머신 (등)</div>
-                <div class="exercise-detail">앉아서 손잡이를 몸 쪽으로 당기는 기구</div>
-                <div class="exercise-sets">10회 × 3세트</div>
+                <div class="exercise-detail">앉아서 손잡이를 몸 쪽으로 당기는 기구입니다.</div>
+                <span class="sets-badge">10회 × 3세트</span>
             </div>
-            <div class="warning">어깨 주의: 손잡이를 어깨 높이 이상으로 올리지 말 것. 머리 위로 드는 동작(숄더프레스) 피하기</div>
         </div>
+        <p class="warning-note">⚠️ 어깨 주의 — 손잡이를 어깨 높이 이상으로 올리지 마세요. 머리 위로 드는 동작은 피하세요.</p>
+    </section>
 
-        <!-- 4단계 -->
-        <div class="step">
-            <div class="step-header">
-                <div class="step-number">4</div>
-                <div class="step-title">팔 운동</div>
-                <div class="step-time">5분</div>
-            </div>
-            <div class="exercise">
+    <!-- Step 4: 팔 (Dark-2 Tile) -->
+    <section class="step-section dark-2">
+        <h2>팔 운동</h2>
+        <p class="step-subtitle">5분</p>
+        <div class="exercises">
+            <div class="exercise-card">
                 <div class="exercise-name">암컬 머신 (이두박근)</div>
-                <div class="exercise-detail">팔꿈치를 패드에 고정하고 손잡이를 위로 당기는 기구</div>
-                <div class="exercise-sets">10회 × 2세트</div>
+                <div class="exercise-detail">팔꿈치를 패드에 고정하고 손잡이를 위로 당기는 기구입니다.</div>
+                <span class="sets-badge">10회 × 2세트</span>
             </div>
         </div>
+    </section>
 
-        <!-- 5단계 -->
-        <div class="step">
-            <div class="step-header">
-                <div class="step-number">5</div>
-                <div class="step-title">마무리</div>
-                <div class="step-time">5~10분</div>
-            </div>
-            <div class="exercise">
+    <!-- Step 5: 마무리 (Light Tile) -->
+    <section class="step-section light">
+        <h2>마무리</h2>
+        <p class="step-subtitle">5~10분</p>
+        <div class="exercises">
+            <div class="exercise-card">
                 <div class="exercise-name">러닝머신 천천히 걷기</div>
-                <div class="exercise-detail">3~5분간 천천히 걸으며 심박수 낮추기</div>
+                <div class="exercise-detail">3~5분간 천천히 걸으며 심박수를 낮추세요.</div>
+                <span class="sets-badge">3~5분</span>
             </div>
-            <div class="exercise">
+            <div class="exercise-card">
                 <div class="exercise-name">스트레칭</div>
-                <div class="exercise-detail">허벅지, 종아리, 가슴, 등을 10~15초씩 늘려주기</div>
+                <div class="exercise-detail">허벅지, 종아리, 가슴, 등을 각각 10~15초씩 늘려주세요.</div>
+                <span class="sets-badge">부위별 10~15초</span>
             </div>
         </div>
+    </section>
 
-        <!-- 꼭 기억할 것 -->
-        <div class="tips-card">
-            <h2>💡 꼭 기억할 것</h2>
-            <ul>
-                <li><strong>호흡</strong>: 힘줄 때 숨 내쉬기 (후~), 돌아올 때 들이마시기</li>
-                <li><strong>속도</strong>: 천천히! 밀 때 2초, 돌아올 때 3초</li>
-                <li><strong>통증</strong>: 근육 뻐근 = OK, <span class="highlight">관절 쑤시면 = 즉시 STOP</span></li>
-                <li><strong>물</strong>: 세트 사이 쉴 때마다 물 한 모금</li>
-                <li><strong>무게 올리기</strong>: 첫 2주 적응 후 3주차부터 조금씩</li>
-            </ul>
-        </div>
+    <!-- Tips (Parchment Tile) -->
+    <section class="tips-section">
+        <h2>꼭 기억할 것</h2>
+        <ul class="tips-list">
+            <li><strong>호흡</strong> — 힘줄 때 숨 내쉬기(후~), 돌아올 때 들이마시기</li>
+            <li><strong>속도</strong> — 천천히. 밀 때 2초, 돌아올 때 3초</li>
+            <li><strong>통증</strong> — 근육 뻐근 = OK, <span class="highlight">관절 쑤시면 = 즉시 멈추기</span></li>
+            <li><strong>수분</strong> — 세트 사이 쉴 때마다 물 한 모금</li>
+            <li><strong>무게 올리기</strong> — 첫 2주 적응 후, 3주차부터 조금씩</li>
+        </ul>
+    </section>
 
-        <p class="footer">💪 2~3주만 꾸준히 하면 금방 익숙해집니다!<br>화이팅!</p>
-    </div>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>💪 2~3주만 꾸준히 하면 금방 익숙해집니다.</p>
+        <p class="sub">세트 사이 휴식 시간: 1분</p>
+    </footer>
+
 </body>
 </html>
