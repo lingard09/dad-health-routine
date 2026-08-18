@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🏋️ 아버지 헬스 운동 루틴</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            line-height: 1.6;
+            padding: 16px;
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 24px;
+        }
+
+        .info-card {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-left: 4px solid #4fc3f7;
+        }
+
+        .info-card h2 {
+            font-size: 1rem;
+            color: #4fc3f7;
+            margin-bottom: 10px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card ul li {
+            padding: 6px 0;
+            font-size: 0.9rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .info-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card ul li::before {
+            content: "•";
+            color: #4fc3f7;
+            margin-right: 8px;
+        }
+
+        .step {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .step-number {
+            background: #4fc3f7;
+            color: #1a1a2e;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .step-time {
+            font-size: 0.75rem;
+            color: #aaa;
+            margin-left: auto;
+            white-space: nowrap;
+        }
+
+        .exercise {
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+        }
+
+        .exercise:last-child {
+            margin-bottom: 0;
+        }
+
+        .exercise-name {
+            font-weight: 600;
+            color: #81d4fa;
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .exercise-detail {
+            font-size: 0.82rem;
+            color: #ccc;
+        }
+
+        .exercise-sets {
+            display: inline-block;
+            background: rgba(79, 195, 247, 0.15);
+            color: #4fc3f7;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        .warning {
+            background: rgba(255, 183, 77, 0.1);
+            border: 1px solid rgba(255, 183, 77, 0.3);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 0.8rem;
+            color: #ffb74d;
+        }
+
+        .warning::before {
+            content: "⚠️ ";
+        }
+
+        .tips-card {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 16px;
+            margin-top: 20px;
+            border-left: 4px solid #66bb6a;
+        }
+
+        .tips-card h2 {
+            font-size: 1rem;
+            color: #66bb6a;
+            margin-bottom: 10px;
+        }
+
+        .tips-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tips-card ul li {
+            padding: 8px 0;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .tips-card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .tips-card ul li::before {
+            content: "✓";
+            color: #66bb6a;
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .highlight {
+            color: #ffb74d;
+            font-weight: 500;
+        }
+
+        /* Z Flip4 펼쳤을 때 (6.7인치, 904x2316px, 약 375x812 CSS px) */
+        @media (max-width: 400px) {
+            body {
+                padding: 12px;
+            }
+            h1 {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Z Flip4 접었을 때 커버디스플레이 대응 (매우 작은 화면) */
+        @media (max-width: 260px) {
+            body {
+                padding: 8px;
+                font-size: 0.75rem;
+            }
+            .step-header {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏋️ 헬스 운동 루틴</h1>
+        <p class="subtitle">아파트 헬스장 초보자용 · 관절 보호 버전</p>
+
+        <!-- 기본 정보 -->
+        <div class="info-card">
+            <h2>📌 기본 정보</h2>
+            <ul>
+                <li><strong>주 3~4회</strong> (하루 하고 하루 쉬기)</li>
+                <li>1회 <strong>40~50분</strong></li>
+                <li>무게: 10회 할 때 <span class="highlight">"좀 힘든데 할만하다"</span> 정도</li>
+                <li>첫 2주는 가벼운 무게로 자세 연습</li>
+            </ul>
+        </div>
+
+        <!-- 1단계 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title">준비운동</div>
+                <div class="step-time">5~10분</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">러닝머신 걷기</div>
+                <div class="exercise-detail">빠르게 걷는 속도 (시속 4~5km)로 걷기<br>→ 몸을 따뜻하게 데워서 부상 방지</div>
+            </div>
+        </div>
+
+        <!-- 2단계 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title">하체 운동</div>
+                <div class="step-time">10~15분</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">레그프레스</div>
+                <div class="exercise-detail">의자에 앉아서 발판을 다리로 밀어내는 기구<br>무릎을 완전히 펴지 말고 살짝 구부린 상태에서 멈추기</div>
+                <div class="exercise-sets">10회 × 3세트 (세트 사이 1분 휴식)</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">레그컬 (뒷허벅지)</div>
+                <div class="exercise-detail">엎드려서 발목 뒤 패드를 엉덩이 쪽으로 당기는 기구</div>
+                <div class="exercise-sets">10회 × 3세트</div>
+            </div>
+            <div class="warning">무릎 주의: 스쿼트나 런지는 당분간 피하고 기구로 대체</div>
+        </div>
+
+        <!-- 3단계 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-title">가슴 / 등 운동</div>
+                <div class="step-time">10~15분</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">체스트프레스 머신 (가슴)</div>
+                <div class="exercise-detail">의자에 앉아 손잡이를 앞으로 밀어내는 기구</div>
+                <div class="exercise-sets">10회 × 3세트</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">시티드 로우 머신 (등)</div>
+                <div class="exercise-detail">앉아서 손잡이를 몸 쪽으로 당기는 기구</div>
+                <div class="exercise-sets">10회 × 3세트</div>
+            </div>
+            <div class="warning">어깨 주의: 손잡이를 어깨 높이 이상으로 올리지 말 것. 머리 위로 드는 동작(숄더프레스) 피하기</div>
+        </div>
+
+        <!-- 4단계 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div class="step-title">팔 운동</div>
+                <div class="step-time">5분</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">암컬 머신 (이두박근)</div>
+                <div class="exercise-detail">팔꿈치를 패드에 고정하고 손잡이를 위로 당기는 기구</div>
+                <div class="exercise-sets">10회 × 2세트</div>
+            </div>
+        </div>
+
+        <!-- 5단계 -->
+        <div class="step">
+            <div class="step-header">
+                <div class="step-number">5</div>
+                <div class="step-title">마무리</div>
+                <div class="step-time">5~10분</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">러닝머신 천천히 걷기</div>
+                <div class="exercise-detail">3~5분간 천천히 걸으며 심박수 낮추기</div>
+            </div>
+            <div class="exercise">
+                <div class="exercise-name">스트레칭</div>
+                <div class="exercise-detail">허벅지, 종아리, 가슴, 등을 10~15초씩 늘려주기</div>
+            </div>
+        </div>
+
+        <!-- 꼭 기억할 것 -->
+        <div class="tips-card">
+            <h2>💡 꼭 기억할 것</h2>
+            <ul>
+                <li><strong>호흡</strong>: 힘줄 때 숨 내쉬기 (후~), 돌아올 때 들이마시기</li>
+                <li><strong>속도</strong>: 천천히! 밀 때 2초, 돌아올 때 3초</li>
+                <li><strong>통증</strong>: 근육 뻐근 = OK, <span class="highlight">관절 쑤시면 = 즉시 STOP</span></li>
+                <li><strong>물</strong>: 세트 사이 쉴 때마다 물 한 모금</li>
+                <li><strong>무게 올리기</strong>: 첫 2주 적응 후 3주차부터 조금씩</li>
+            </ul>
+        </div>
+
+        <p class="footer">💪 2~3주만 꾸준히 하면 금방 익숙해집니다!<br>화이팅!</p>
+    </div>
+</body>
+</html>
