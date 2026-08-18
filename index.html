@@ -325,8 +325,44 @@
             margin-top: 12px;
         }
 
-        /* ─── Responsive: Phone ─── */
-        @media (max-width: 640px) {
+        /* ─── Responsive: Tablet Landscape (≤ 1068px) ─── */
+        @media (max-width: 1068px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .info-grid {
+                max-width: 720px;
+            }
+        }
+
+        /* ─── Responsive: Tablet Portrait (≤ 833px) ─── */
+        @media (max-width: 833px) {
+            .hero {
+                padding: 64px 24px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                max-width: 400px;
+            }
+
+            .info-section {
+                padding: 64px 24px;
+            }
+
+            .step-section {
+                padding: 64px 24px;
+            }
+
+            .tips-section {
+                padding: 64px 24px;
+            }
+        }
+
+        /* ─── Responsive: Large Phone (≤ 734px) ─── */
+        @media (max-width: 734px) {
             .hero {
                 padding: 48px 20px;
             }
@@ -346,11 +382,6 @@
 
             .info-section h2 {
                 font-size: 28px;
-            }
-
-            .info-grid {
-                grid-template-columns: 1fr;
-                gap: 12px;
             }
 
             .step-section {
@@ -385,10 +416,14 @@
             .tips-section h2 {
                 font-size: 28px;
             }
+
+            .tips-list li {
+                font-size: 15px;
+            }
         }
 
-        /* ─── Responsive: Small Phone (Z Flip4 folded width etc) ─── */
-        @media (max-width: 419px) {
+        /* ─── Responsive: Phone (≤ 640px) ─── */
+        @media (max-width: 640px) {
             .hero h1 {
                 font-size: 28px;
             }
@@ -403,6 +438,10 @@
                 font-size: 24px;
             }
 
+            .info-card .value {
+                font-size: 21px;
+            }
+
             .step-section .step-subtitle {
                 font-size: 14px;
             }
@@ -412,6 +451,75 @@
             }
 
             .exercise-card .exercise-detail {
+                font-size: 15px;
+            }
+
+            .exercise-card .sets-badge {
+                font-size: 12px;
+            }
+        }
+
+        /* ─── Responsive: Small Phone (≤ 419px, Z Flip4 등) ─── */
+        @media (max-width: 419px) {
+            body {
+                letter-spacing: -0.224px;
+            }
+
+            .hero {
+                padding: 40px 16px;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .hero .tagline {
+                font-size: 12px;
+            }
+
+            .info-section,
+            .step-section,
+            .tips-section {
+                padding: 40px 16px;
+            }
+
+            .info-section h2,
+            .step-section h2,
+            .tips-section h2 {
+                font-size: 21px;
+            }
+
+            .info-card {
+                padding: 16px;
+            }
+
+            .info-card .value {
+                font-size: 17px;
+            }
+
+            .info-card .label,
+            .info-card .note {
+                font-size: 12px;
+            }
+
+            .exercise-card {
+                padding: 16px;
+            }
+
+            .exercise-card .exercise-name {
+                font-size: 14px;
+            }
+
+            .exercise-card .exercise-detail {
+                font-size: 14px;
+            }
+
+            .tips-list li {
+                font-size: 14px;
+                padding: 12px 0;
+            }
+
+            .footer p {
                 font-size: 15px;
             }
         }
